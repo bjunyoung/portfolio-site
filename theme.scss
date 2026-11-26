@@ -259,6 +259,8 @@ a.tile:hover { border-color: $accent; color: inherit; }
   .home .info > div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
 }
 
-/* Pages with an updated date: author, published and updated on one line, flush left; wraps on narrow screens. */
-#title-block-header.quarto-title-block.default .quarto-title-meta:has(.date-modified) { display: flex; flex-wrap: wrap; justify-content: flex-start; column-gap: clamp(2rem, 6vw, 4.5rem); row-gap: 1rem; }
+/* Pages with an updated date: author on the left, the two dates together on the right; all flush left and wrapping on narrow screens. */
+#title-block-header.quarto-title-block.default .quarto-title-meta:has(.date-modified) { display: flex; flex-wrap: wrap; justify-content: flex-start; column-gap: 2rem; row-gap: 1rem; }
+#title-block-header.quarto-title-block.default .quarto-title-meta:has(.date-modified) > div:nth-child(2) { margin-left: auto; }
+@media (max-width: 600px) { #title-block-header.quarto-title-block.default .quarto-title-meta:has(.date-modified) > div:nth-child(2) { margin-left: 0; } }
 #title-block-header.quarto-title-block.default .quarto-title-meta:has(.date-modified) > div { flex: 0 0 auto; }
