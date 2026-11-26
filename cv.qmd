@@ -19,12 +19,12 @@ format:
 
 ::: {.content-visible when-format="html"}
 ::: {.cv-actions}
-[Seoul, South Korea]{.label} [bjunyoung@gmail.com]{.label} [Updated October 2026]{.label} [Download PDF](cv.pdf){.back-link}
+[Seoul, South Korea]{.label} [bjunyoung@gmail.com]{.label} [Updated November 2026]{.label} [Download PDF](cv.pdf){.back-link}
 :::
 :::
 
 ::: {.content-visible when-format="typst"}
-Seoul, South Korea · bjunyoung\@gmail.com · bjunyoung.github.io/portfolio-site · Updated October 2026
+Seoul, South Korea · bjunyoung\@gmail.com · bjunyoung.github.io/portfolio-site · Updated November 2026
 :::
 
 ## Education
@@ -43,7 +43,7 @@ Completed with full tuition funding and an academic-year stipend from Harvard’
 
 [Philadelphia, PA · Aug 2018 – May 2022]{.meta}
 
-*B.A., History, with Distinction in History; Minor in EALC (Chinese)*
+*B.A., History, with Distinction in History; Minor in East Asian Languages and Civilizations (Chinese)*
 
 Summa Cum Laude; Benjamin Franklin Scholar; Hilary Conroy Prize for the best senior thesis on East Asia
 
@@ -66,11 +66,11 @@ Coursework: U.S.–China relations, war strategy and policy, East Asian diplomac
 *Staff Sergeant (E5), Editing Assistance Airman – English Translator/Interpreter*
 
 - Translated and edited English-language material in a two-person translation team for four official ROKAF publication projects on airpower history, doctrine, institutions, weapons systems, and combined operations.
-- Produced English versions of correspondence, speeches, invitations, attendee lists, and briefing materials for foreign counterparts on one-day to one-week turnarounds.
-- Detected and corrected table-arithmetic errors, incorrect base names, and unit designations, and tracked doctrinal terminology and command relationships to maintain accuracy across publications.
+- Translated and edited correspondence, speeches, invitations, attendee lists, and briefing materials for foreign counterparts on one-day to one-week turnarounds.
+- Identified arithmetic errors in Almanac tables and incorrect base names and unit designations; tracked U.S. doctrinal terminology and command relationships when translating a conference paper.
 - Supported three official events through translated materials, venue preparation, visitor guidance, and English interpretation, including assistance for U.S. Seventh Air Force personnel at the 9th ROKAF History Seminar.
-- Corresponded with publishers and donors, including Osprey Publishing, regarding historical documents.
-- Designed and delivered an approximately four-week training curriculum for a replacement airman, formally evaluating progress and reporting it to the branch head.
+- Corresponded with John C. Sullivan, a U.S. Pacific Air Forces historian, and edited letters to Osprey Publishing regarding historical documents.
+- Designed the class plan for an incoming airman’s training (planned as four weeks), covering translation software and terminology alongside office procedure, and reported graded assessments to the branch head.
 - Served concurrently as unit vice president for six months, running day-to-day living-quarters operations, leading unit members, and assisting the president with unit decisions.
 
 ### Harvard University, IQSS Computer Lab
@@ -87,7 +87,7 @@ Coursework: U.S.–China relations, war strategy and policy, East Asian diplomac
 
 *Research Assistant to Prof. Si Nae Park*
 
-- Developed webpages organizing rare Korean and East Asian books held by the Harvard-Yenching Library, Harvard Art Museums, and Harvard Map Collection.
+- Helped maintain and develop a website organizing rare Korean and East Asian books held by the Harvard-Yenching Library, Harvard Art Museums, and Harvard Map Collection.
 
 ### University of Pennsylvania, Biddle Law Library
 
@@ -100,6 +100,12 @@ Coursework: U.S.–China relations, war strategy and policy, East Asian diplomac
 ## Publications and Translation Projects
 
 All produced at the ROKAF History and Archives Management Agency.
+
+### *Air Power and Combat in the Pacific War*
+
+[Oct 2026]{.meta}
+
+Translated and edited studies of air operations in the Pacific War, including work by David R. Mets.
 
 ### *US Air & Space Forces Almanac 2025*
 
@@ -119,12 +125,6 @@ Translated and edited studies of U.S., British, and Commonwealth air operations 
 
 Translated and edited studies of Luftwaffe doctrine and of the postwar rebuilding of the West German air force under American and British assistance, including work by Williamson Murray and James S. Corum.
 
-### *Air Power and Combat in the Pacific War*
-
-[Ongoing]{.meta}
-
-Translated and edited studies of air operations in the Pacific War, including work by David R. Mets. Translation completed; publication ongoing at the ROKAF.
-
 ## Research Experience
 
 ### Independent Research, Re-reading the ACC Bibliography
@@ -134,7 +134,7 @@ Translated and edited studies of air operations in the Pacific War, including wo
 - Rebuilt the 2020 study below on the 2019 and 2026 editions of Paul R. Goldin’s *Ancient Chinese Civilization: Bibliography of Materials in Western Languages* (12,214 and 16,928 entries).
 - Structured datasets for both editions through AI-assisted entry-by-entry verification with adjudication of disputed entries.
 - Measured decade-to-decade change in title meaning with multilingual sentence embeddings; part of the apparent 1970s shift traced to the change from Wade-Giles to pinyin romanization.
-- Published aggregate results with the compiler’s permission: [Re-reading the ACC bibliography](research/acc-bibliometrics.html).
+- Published aggregate results with the compiler’s permission: [Re-reading the ACC bibliography](https://bjunyoung.github.io/portfolio-site/research/acc-bibliometrics.html).
 
 ### Master’s Thesis, Harvard University
 
@@ -164,7 +164,7 @@ Translated and edited studies of air operations in the Pacific War, including wo
 
 [Advisor: Paul R. Goldin · Aug 2019]{.meta}
 
-- Traced articles, authors, and publication years through journal databases to repair mis-transcribed records in a major Western-language bibliography.
+- Traced articles, authors, and publication years through journal databases to repair mis-transcribed records in bibliographies, including Paul R. Goldin’s *Ancient Chinese Civilization: Bibliography of Materials in Western Languages*.
 
 ## Research Grants
 

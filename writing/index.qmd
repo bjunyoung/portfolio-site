@@ -9,7 +9,7 @@ title-block-style: none
 <div class="listing">
   <header class="list-head">
     <div class="list-title" role="heading" aria-level="1">Writing</div>
-    <span class="label">1 published · 2 in progress</span>
+    <span class="label">1 excerpt · 1 in progress</span>
   </header>
 
   <a class="tile" href="sool-1763.html">
@@ -31,13 +31,5 @@ title-block-style: none
     </div>
   </div>
 
-  <div class="tile pending">
-    <div class="tile-img"><span class="label">In progress</span></div>
-    <div class="tile-body">
-      <span class="label">Legal memo</span>
-      <div class="tile-title" role="heading" aria-level="2">National Defense Creep and Corporate Governance</div>
-      <p>How national defense law interacts with civil and corporate-governance law.</p>
-    </div>
-  </div>
 </div>
 ```

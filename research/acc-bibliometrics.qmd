@@ -1,6 +1,6 @@
 ---
 title: "Re-reading the ACC bibliography"
-subtitle: "What two editions of a 17,000-entry bibliography show about Western-language scholarship on ancient China"
+subtitle: "What the 2019 and 2026 editions of Paul R. Goldin's bibliography show about Western-language scholarship on ancient China"
 author: "Junyoung Baik"
 date: 2026-10-12
 ---
@@ -63,24 +63,25 @@ def table(df, signed=(), nowrap=(), even=False, decimals=None):
 
 ## Summary
 
-In 2020 I studied how Western-language scholarship on ancient China changed over two centuries, using Paul R. Goldin's [*Ancient Chinese Civilization: Bibliography of Materials in Western Languages*](https://www.academia.edu/37490636/Ancient_Chinese_Civilization_Bibliography_of_Materials_in_Western_Languages). In 2026 I rebuilt that study on the 2019 and 2026 editions with a new parser, a full check of every entry, and multilingual language-model embeddings.
+In 2020 I studied how Western-language scholarship on ancient China changed over two centuries, using Paul R. Goldin's [*Ancient Chinese Civilization: Bibliography of Materials in Western Languages*](https://www.academia.edu/37490636/Ancient_Chinese_Civilization_Bibliography_of_Materials_in_Western_Languages) (ACC). In 2026 I rebuilt that study on the 2019 and 2026 editions to see which of its conclusions would survive better data and methods. I used a new program to split each entry into its parts, an AI-assisted check of the entries, and a multilingual language model that compares the meaning of titles.
 
 - The bibliography grew from 12,214 to 16,928 entries (+38.6%) between the two editions.
-- The subject matter of titles shifts slowly from decade to decade, and from about 1980 those shifts point in a consistent direction. This is the strongest result, and it holds in both editions.
-- Part of the apparent change in the 1970s is the move from Wade-Giles to pinyin spelling rather than a change of subject.
-- Several conclusions of the 2020 study do not hold on the rebuilt data.
+- The subject matter of titles shifts slowly from decade to decade, and from about 1980 those shifts point in a consistent direction. This is the strongest result. It appears in both editions, although the 2026 edition contains nearly all of the 2019 entries, so the two are not independent tests.
+- Part of the apparent change between the 1970s and 1980s is the move from Wade-Giles to pinyin spelling rather than a change of subject.
+- I no longer rely on the 2020 study's division of the literature into five periods, because some of the topics behind it followed the language of the titles rather than their subject.
 
 ## The bibliography and its growth
 
 ```{python}
 #| label: fig-decades
-#| fig-cap: "Dated titles per decade. The 2020s exist only in the 2026 edition and are incomplete."
-dec = pd.read_csv(D / "titles_per_decade.csv")
+#| fig-alt: "Stacked bars of dated titles per decade. Counts rise from under 400 in the 1960s to over 4,600 in the 2010s; almost all net growth falls in the 2010s and 2020s."
+#| fig-cap: "Dated titles per decade from the 1880s, for decades with at least 20 titles. The 2020s appear only in the 2026 edition and are incomplete."
+dec = pd.read_csv(D / "titles_per_decade.csv").query("Period != '1870s'")
 fig, ax = plt.subplots(figsize=(8, 3.6))
 x = range(len(dec))
 ax.bar(x, dec["2019 edition"], color=C2019, width=0.8, label="In the 2019 edition")
 ax.bar(x, dec["Net addition in 2026"], bottom=dec["2019 edition"], color=C2026,
-       width=0.8, label="Added in the 2026 edition", edgecolor="white", linewidth=1)
+       width=0.8, label="Net increase in the 2026 edition", edgecolor="white", linewidth=1)
 ax.set_xticks(list(x), dec["Period"], rotation=45, ha="right")
 ax.set_ylabel("Dated titles")
 ax.grid(axis="x", visible=False)
@@ -88,7 +89,7 @@ ax.legend(loc="upper left")
 plt.tight_layout(); plt.show()
 ```
 
-Most of the bibliography is recent: about three quarters of the 2019 edition's dated titles were published in 1990 or later. The 2026 additions are mostly from the 2010s and 2020s, which partly reflects the usual lag before recent work is listed.
+Most of the bibliography is recent: about three quarters of the 2019 edition's dated titles were published in 1990 or later. The net growth in the 2026 edition is mostly from the 2010s and 2020s, which partly reflects the usual lag before recent work is listed.
 
 ```{python}
 #| label: tbl-editions
@@ -96,16 +97,19 @@ Most of the bibliography is recent: about three quarters of the 2019 edition's d
 table(pd.read_csv(D / "editions.csv"), signed=("Change", "Change (%)"))
 ```
 
-## How the field's subject matter moves
+The 2026 records include one fragment counted as neither an entry nor a note.
 
-Each title was converted into a numerical representation of its meaning by a multilingual language model. For each decade I took the average of those representations and measured how far it moves from the previous decade, testing every step against a shuffled-years baseline.
+## How the subject matter of titles moves
+
+Each title was converted into a numerical representation of its meaning by a multilingual language model. For each decade I took the average of those representations and measured how far it moves from the previous decade, and compared each shift with what appears when the publication years are shuffled at random.
 
 ```{python}
 #| label: fig-drift
+#| fig-alt: "Points with error bars for the shift between consecutive decades. All three series pass both tests from the 1980s to 1990s step through the 2000s to 2010s step; the 2010s to 2020s step, measured only in 2026, also passes."
 #| fig-cap: "Shift between consecutive decades (unbiased cosine separation × 1000), with ±2 standard errors. Filled markers pass both tests (permutation p < 0.05 and z ≥ 2)."
 dr = pd.read_csv(D / "drift_steps.csv")
 series = [("2019 corrected", "2019 edition, titles as printed", C2019),
-          ("2019 romanisation std.", "2019 edition, romanisation standardised", GREY),
+          ("2019 romanisation std.", "2019 edition, romanization standardized", GREY),
           ("2026", "2026 edition", C2026)]
 fig, ax = plt.subplots(figsize=(8, 3.8))
 for i, (key, label, col) in enumerate(series):
@@ -124,9 +128,9 @@ ax.legend(loc="upper right")
 plt.tight_layout(); plt.show()
 ```
 
-The shifts are small but, from the 1980s onward, clearly above chance. The 1970s step passes both tests on the titles as printed, but about half of it disappears when Wade-Giles and pinyin spellings are standardised, and it then falls below two standard errors. The steps from 1980 to 2010 survive standardisation, and in the 2026 edition the new step from the 2010s to the 2020s is also clear.
+The shifts are small but, from the 1980s onward, clearly above chance. The step from the 1970s to the 1980s passes both tests on the titles as printed, but about half of it disappears when Wade-Giles and pinyin, two systems for spelling Chinese in the Latin alphabet, are standardized. It then no longer passes both tests. The steps from 1980 to 2010 survive standardization, and in the 2026 edition the new step from the 2010s to the 2020s is also clear.
 
-The steps also point the same way. Directional coherence measures whether consecutive steps continue in the same direction; because consecutive steps share a decade, chance is negative.
+The steps also point the same way. Directional coherence measures whether each step continues in the direction of the one before. A value of 1 means exactly the same direction. Random data would give about -0.46; the observed values are 0.40 to 0.48.
 
 ::: {.callout-note collapse="true" appearance="minimal"}
 ## Full embedding drift results (shift, standard error, z and p for every step)
@@ -150,16 +154,19 @@ table(pd.DataFrame(rows), nowrap=("Step",))
 
 ```{python}
 #| label: tbl-coherence
-#| tbl-cap: "Directional coherence of decade steps (triples centred on 1980, 1990 and 2000)."
-table(pd.read_csv(D / "coherence.csv"))
+#| tbl-cap: "Directional coherence of decade steps (triples centered on 1980, 1990 and 2000)."
+coh = pd.read_csv(D / "coherence.csv")
+coh["Series"] = coh["Series"].replace({"2019, corrected titles": "2019 edition, titles as printed", "2019, romanisation standardised": "2019 edition, romanization standardized"})
+table(coh)
 ```
 
 ## What the 2026 additions are about
 
-Titles were grouped into twelve exploratory subject clusters fitted on the 2019 edition. The 2026 additions were placed into the same clusters without refitting, so differences reflect the bibliography rather than the method. The cluster names are working labels, not validated categories.
+Titles were grouped into twelve exploratory subject clusters fitted on the 2019 edition. Here, "additions" means the 5,049 new or reworded dated titles in the 2026 edition; 154 of them differ from a 2019 title only in case or punctuation. They were placed into the same clusters without refitting, so both groups are sorted in the same way. The cluster names are working labels, not validated categories.
 
 ```{python}
 #| label: fig-topics
+#| fig-alt: "Bars comparing the 2026 additions with the 2019 edition across twelve subjects. The masters cluster's share is 4.1 percentage points higher among the additions; translations and religion are each 2.5 points lower."
 #| fig-cap: "Share of 2026 additions minus share of 2019 titles, by exploratory subject cluster (percentage points)."
 ts = pd.read_csv(D / "topic_shares.csv").sort_values("Difference (points)")
 fig, ax = plt.subplots(figsize=(8, 4.2))
@@ -175,7 +182,7 @@ ax.set_xlim(-3.5, 5)
 plt.tight_layout(); plt.show()
 ```
 
-The additions lean towards the classical masters (Zhuangzi, Laozi, Xunzi), texts and literature, and politics and law, and contain fewer translations and fewer titles on religion and on Han history. They fit the existing clusters almost as closely as the 2019 titles do, so no new subject area appears.
+The additions lean toward the classical masters (Zhuangzi, Laozi, Xunzi), texts and literature, and politics and law, and smaller shares of them are translations or concern religion, Han history or archaeology. They fit the existing clusters almost as closely as the 2019 titles do, so this test gives no sign of a new subject area.
 
 ### Subject mix by decade
 
@@ -183,6 +190,7 @@ The same twelve clusters can be followed across the whole bibliography. Each col
 
 ```{python}
 #| label: fig-topic-decades
+#| fig-alt: "Table-style chart of twelve subjects by decade from the 1920s. Masters rises from 6% in the 1980s to 15% in the 2020s; translations falls from 13% to 6%."
 #| fig-cap: "Share of each decade's titles by exploratory subject cluster, 2026 edition (%). 1920s onward (each decade has at least 100 titles); the 2020s are incomplete."
 from matplotlib.colors import LinearSegmentedColormap
 tbd = pd.read_csv(D / "topic_by_decade.csv")
@@ -202,7 +210,7 @@ for i in range(M.shape[0]):
     for j in range(M.shape[1]):
         v = M.values[i, j]
         ax.text(j, i, f"{v:.0f}", ha="center", va="center", fontsize=7.5,
-                color="white" if v >= 12 else INK)
+                color="white" if v >= 11 else INK)
 ax.grid(False)
 for sp in ax.spines.values(): sp.set_visible(False)
 ax.tick_params(length=0)
@@ -212,11 +220,11 @@ cb.set_ticks([0, 5, 10, 15, 20])
 plt.tight_layout(); plt.show()
 ```
 
-Since the 1980s the masters (Zhuangzi, Laozi, Xunzi), archaeology, and ethics and virtue have taken larger shares, and translations, Han history and religion smaller ones. The 2019 edition shows the same pattern; its decade shares are in the [subjects by decade](../data/acc/topic_by_decade.csv) file.
+Since the 1980s the masters (Zhuangzi, Laozi, Xunzi) and ethics and virtue have taken larger shares, and translations, Han history and religion smaller ones. Archaeology rose from 4% of titles in the 1980s to 10% in the 2010s, then fell to 6% in the 2020s, a decade that is still incomplete. The 2019 edition shows the same pattern through the 2010s; its decade shares are in the [subjects by decade](../data/acc/topic_by_decade.csv) file.
 
 ## What changed from the 2020 study
 
-The rebuilt data do not support three conclusions of the 2020 study: an acceleration of change, a convergence of the field, or a ranking of decades by how much they changed. The topic model used in 2020 (LDA) was unstable from run to run, and its topics were confounded by title language. The input file of the 2020 study is lost, so that analysis cannot be re-scored directly.
+The 2020 study described five periods, each with its own leading topic, and found that titles had become more alike on average over time. I no longer rely on the five periods. Some of the topics behind them followed the language of the titles rather than their subject, and when I later ran the same kind of topic model (LDA) on individual titles, the topics changed from run to run. That test does not show whether the 2020 version, which combined titles by decade, was stable. I did not repeat the 2020 similarity test. The new results do not show that change sped up, or that one decade changed more than another. The data file behind the 2020 analysis has not been found, so that analysis cannot be repeated exactly.
 
 ## Data quality
 
@@ -235,6 +243,8 @@ pa = pa.drop(columns="Entries judged").rename(columns={
 table(pa, even=True, decimals={"Accuracy, first parser (%)": 2,
                                  "Accuracy, improved parser (%)": 2})
 ```
+
+The improved parser is slightly less accurate on contributor roles (55 errors against 31), mainly because it keeps only one role when the same person is both author and editor of a book. The title-shift and subject analyses use checked titles and years, not roles.
 
 ## Methods
 
@@ -259,6 +269,6 @@ Aggregate tables only; no entry-level data, titles or names. Languages with fewe
 - [Aggregate results workbook (Excel)](<../data/acc/ACC Aggregate Results 2019 and 2026.xlsx>)
 - CSV: [editions](../data/acc/editions.csv) · [titles per decade](../data/acc/titles_per_decade.csv) · [titles per five years](../data/acc/titles_per_5yr.csv) · [languages](../data/acc/languages.csv) · [types](../data/acc/types.csv) · [drift steps](../data/acc/drift_steps.csv) · [coherence](../data/acc/coherence.csv) · [subject shares](../data/acc/topic_shares.csv) · [subjects by decade](../data/acc/topic_by_decade.csv) · [parser accuracy](../data/acc/parser_accuracy.csv)
 
-## Acknowledgement
+## Acknowledgment
 
 Data from Paul R. Goldin, *Ancient Chinese Civilization: Bibliography of Materials in Western Languages* (2019 and 2026 editions), used with permission. The current version is available on [Academia.edu](https://www.academia.edu/37490636/Ancient_Chinese_Civilization_Bibliography_of_Materials_in_Western_Languages). Any errors are mine.

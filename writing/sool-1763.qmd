@@ -5,6 +5,7 @@ pagetitle: "Sŏŏl and the 1763 T’ongsinsahaeng"
 author: "Junyoung Baik"
 date: 2024-03-01
 date-format: "MMMM YYYY"
+published-title: "Thesis date"
 body-classes: writing-page
 toc: false
 format:

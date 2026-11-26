@@ -9,7 +9,7 @@ title-block-style: none
 <div class="listing">
   <header class="list-head">
     <div class="list-title" role="heading" aria-level="1">Data Analysis</div>
-    <span class="label">1 project · 1 in progress</span>
+    <span class="label">1 project</span>
   </header>
 
   <a class="tile" href="acc-bibliometrics.html">
@@ -17,19 +17,11 @@ title-block-style: none
     <div class="tile-body">
       <span class="label">Bibliometrics · Language models · October 2026</span>
       <div class="tile-title" role="heading" aria-level="2">Re-reading the ACC bibliography</div>
-      <p>A rebuild of my 2020 study of Paul R. Goldin's <i>Ancient Chinese Civilization</i> bibliography, using the 2019 and 2026 editions. A new parser and a full check of every entry feed a multilingual embedding model that measures how the subject matter of titles shifts from decade to decade. The shifts are small but consistent from about 1980, and part of the apparent 1970s change turns out to be the switch from Wade-Giles to pinyin.</p>
+      <p>A rebuild of my 2020 study of Paul R. Goldin's <i>Ancient Chinese Civilization</i> bibliography, using the 2019 and 2026 editions. A new parser and a check of every 2019 entry and every new 2026 entry feed a multilingual embedding model that measures how the subject matter of titles shifts from decade to decade. The shifts are small but consistent from about 1980, and part of the apparent change between the 1970s and 1980s turns out to be the switch from Wade-Giles to pinyin.</p>
       <div class="stats"><span><b>16,928</b> entries</span><span><b>+38.6%</b> since 2019</span><span><b>2</b> editions</span></div>
       <span class="more">Read the analysis →</span>
     </div>
   </a>
 
-  <div class="tile pending">
-    <div class="tile-img"><span class="label">In progress</span></div>
-    <div class="tile-body">
-      <span class="label">Open data · Alliance analysis</span>
-      <div class="tile-title" role="heading" aria-level="2">U.S.–ROK Alliance Alignment</div>
-      <p>An open-data view of the alliance that sets U.S. demands on South Korea against Korean alignment and delivery, benchmarked against peer U.S. allies over time.</p>
-    </div>
-  </div>
 </div>
 ```
