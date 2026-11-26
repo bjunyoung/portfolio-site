@@ -3,6 +3,9 @@ title: "Re-reading the ACC bibliography"
 subtitle: "What the 2019 and 2026 editions of Paul R. Goldin's bibliography show about Western-language scholarship on ancient China"
 author: "Junyoung Baik"
 date: 2026-10-12
+date-modified: 2026-11-26
+language:
+  title-block-modified: "Updated"
 ---
 
 ```{python}
