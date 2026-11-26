@@ -70,6 +70,16 @@ In 2020 I studied how Western-language scholarship on ancient China changed over
 - Part of the apparent change between the 1970s and 1980s is the move from Wade-Giles to pinyin spelling rather than a change of subject.
 - I no longer rely on the 2020 study's division of the literature into five periods, because some of the topics behind it followed the language of the titles rather than their subject.
 
+## How this was done
+
+The 2020 study read the bibliography's titles decade by decade to see how the field's interests changed. The rebuild asks the same question on better data: which of the 2020 results still hold, and what the newer edition adds.
+
+- **The data.** A program split each entry in the 2019 and 2026 editions into its parts: contributors, title, year, type of publication, journal or book, and language. Every 2019 entry and every new 2026 entry was then checked with the help of an AI tool, and the disagreements were settled by my rulings.
+- **Measuring change.** A multilingual language model turns each title, whatever its language, into a set of numbers that captures its meaning. For each decade I averaged those numbers and measured how far the average moves from one decade to the next, and whether the moves keep going in the same direction.
+- **Subjects.** Titles were grouped into twelve subject clusters, so that the 2026 additions could be compared with the 2019 edition.
+
+The full method and the accuracy checks are under [Methods and data quality](#methods-and-data-quality).
+
 ## The bibliography and its growth
 
 ```{python}
@@ -101,7 +111,7 @@ The 2026 records include one fragment counted as neither an entry nor a note.
 
 ## How the subject matter of titles moves
 
-Each title was converted into a numerical representation of its meaning by a multilingual language model. For each decade I took the average of those representations and measured how far it moves from the previous decade, and compared each shift with what appears when the publication years are shuffled at random.
+For each decade I took the average meaning of its titles and measured how far it moves from the previous decade, comparing each shift with what appears when the publication years are shuffled at random.
 
 ```{python}
 #| label: fig-drift
@@ -226,9 +236,23 @@ Since the 1980s the masters (Zhuangzi, Laozi, Xunzi) and ethics and virtue have 
 
 The 2020 study described five periods, each with its own leading topic, and found that titles had become more alike on average over time. I no longer rely on the five periods. Some of the topics behind them followed the language of the titles rather than their subject, and when I later ran the same kind of topic model (LDA) on individual titles, the topics changed from run to run. That test does not show whether the 2020 version, which combined titles by decade, was stable. I did not repeat the 2020 similarity test. The new results do not show that change sped up, or that one decade changed more than another. The data file behind the 2020 analysis has not been found, so that analysis cannot be repeated exactly.
 
-## Data quality
+## Limitations
 
-Every entry of the 2019 edition was checked against its parsed fields, which produced about 4,300 corrections, including roughly 800 recovered dates. Re-running the analysis on the corrected data changed no conclusion.
+- The analysis describes a curated bibliography, not the whole field.
+- The 2020s are incomplete, and each edition under-covers its most recent years.
+- The subject clusters and their names are exploratory until checked against human coding.
+- Titles alone are a narrow window on content, and the measured shifts are small in absolute size.
+
+## Methods and data quality
+
+1. **Parsing.** Each entry was split into contributors, title, year, publication type, journal or book, and language.
+2. **Checking.** Every 2019 entry and every new 2026 entry was checked against its parsed fields with the help of an AI tool (Claude), which meant sending entry-level data to that tool for processing. I ruled on every disagreement in the 2019 edition; in the 2026 edition the same rulings were applied, and I decided the cases they did not settle. Entries repeated unchanged in 2026 inherited their 2019 checks; a random audit of 80 of them found no substantive errors.
+3. **Embedding.** Titles were embedded with a multilingual sentence model (`paraphrase-multilingual-MiniLM-L12-v2`, 384 dimensions).
+4. **Drift.** For each decade, the average title vector was computed. Drift is the unbiased cosine separation between consecutive decade averages, tested by permutation (years shuffled) with jackknife standard errors. A step is counted when p < 0.05 and z ≥ 2.
+5. **Coherence.** Whether consecutive steps point the same way, compared with a shuffled baseline.
+6. **Subjects.** Twelve exploratory clusters fitted on 2019; the 2026 edition mapped onto them without refitting.
+
+The check of the 2019 edition produced about 4,300 corrections, including roughly 800 recovered dates. Re-running the analysis on the corrected data changed no conclusion.
 
 ```{python}
 #| label: tbl-parser
@@ -245,22 +269,6 @@ table(pa, even=True, decimals={"Accuracy, first parser (%)": 2,
 ```
 
 The improved parser is slightly less accurate on contributor roles (55 errors against 31), mainly because it keeps only one role when the same person is both author and editor of a book. The title-shift and subject analyses use checked titles and years, not roles.
-
-## Methods
-
-1. **Parsing.** Each entry was split into contributors, title, year, publication type, journal or book, and language.
-2. **Checking.** Every 2019 entry and every new 2026 entry was checked against its parsed fields with the help of an AI tool (Claude), which meant sending entry-level data to that tool for processing. I ruled on every disagreement in the 2019 edition; in the 2026 edition the same rulings were applied, and I decided the cases they did not settle. Entries repeated unchanged in 2026 inherited their 2019 checks; a random audit of 80 of them found no substantive errors.
-3. **Embedding.** Titles were embedded with a multilingual sentence model (`paraphrase-multilingual-MiniLM-L12-v2`, 384 dimensions).
-4. **Drift.** For each decade, the average title vector was computed. Drift is the unbiased cosine separation between consecutive decade averages, tested by permutation (years shuffled) with jackknife standard errors. A step is counted when p < 0.05 and z ≥ 2.
-5. **Coherence.** Whether consecutive steps point the same way, compared with a shuffled baseline.
-6. **Subjects.** Twelve exploratory clusters fitted on 2019; the 2026 edition mapped onto them without refitting.
-
-## Limitations
-
-- The analysis describes a curated bibliography, not the whole field.
-- The 2020s are incomplete, and each edition under-covers its most recent years.
-- The subject clusters and their names are exploratory until checked against human coding.
-- Titles alone are a narrow window on content, and the measured shifts are small in absolute size.
 
 ## Data
 
