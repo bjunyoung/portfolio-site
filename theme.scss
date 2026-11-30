@@ -211,7 +211,7 @@ h2 { font-stretch: 108%; border-bottom: 0; }
 .writing-page blockquote { border-left: 2px solid $rule; color: $ink; font-size: 1rem; }
 
 /* ---------- data analysis listing: tiles, image left ---------- */
-.listing { max-width: 960px; margin-inline: auto; display: grid; gap: clamp(20px, 3vw, 28px); }
+.listing { max-width: 1120px; margin-inline: auto; display: grid; gap: clamp(20px, 3vw, 28px); }
 .list-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; padding-bottom: 16px; border-bottom: 1px solid $rule; }
 .list-head .list-title { margin: 0; font-family: var(--f-display); font-weight: 900; font-stretch: 118%; text-transform: uppercase; font-size: clamp(1.8rem, 4vw, 2.6rem); line-height: 1; }
 .tile {
@@ -264,3 +264,14 @@ a.tile:hover { border-color: $accent; color: inherit; }
 #title-block-header.quarto-title-block.default .quarto-title-meta:has(.date-modified) > div:nth-child(2) { margin-left: auto; }
 @media (max-width: 600px) { #title-block-header.quarto-title-block.default .quarto-title-meta:has(.date-modified) > div:nth-child(2) { margin-left: 0; } }
 #title-block-header.quarto-title-block.default .quarto-title-meta:has(.date-modified) > div { flex: 0 0 auto; }
+
+/* ---------- article pages: same 1120px frame as the About page ---------- */
+@media (min-width: 992px) {
+  body #quarto-content.page-layout-article.page-columns {
+    grid-template-columns: [screen-start] 1.5em [screen-start-inset] 1fr [page-start page-start-inset body-start-outset body-start body-content-start] minmax(0, 1120px) [body-content-end body-end body-end-outset page-end-inset page-end] 1fr [screen-end-inset] 1.5em [screen-end];
+  }
+  /* with an "On this page" sidebar, text and sidebar share the frame */
+  body #quarto-content.page-layout-article.page-columns:has(#quarto-margin-sidebar #TOC) {
+    grid-template-columns: [screen-start] 1.5em [screen-start-inset] 1fr [page-start page-start-inset body-start-outset body-start body-content-start] minmax(0, calc(1120px - 2.5rem - 220px)) [body-content-end] 2.5rem [body-end body-end-outset] minmax(0, 220px) [page-end-inset page-end] 1fr [screen-end-inset] 1.5em [screen-end];
+  }
+}
