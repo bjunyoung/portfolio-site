@@ -722,6 +722,26 @@ Table&nbsp;4: Accuracy of the automatic parser against the full check of the 201
 <section id="acknowledgment" class="level2">
 <h2 class="anchored" data-anchor-id="acknowledgment">Acknowledgment</h2>
 <p>Data from Paul R. Goldin, <em>Ancient Chinese Civilization: Bibliography of Materials in Western Languages</em> (2019 and 2026 editions), used with permission. The current version is available on <a href="https://www.academia.edu/37490636/Ancient_Chinese_Civilization_Bibliography_of_Materials_in_Western_Languages">Academia.edu</a>. Any errors are mine.</p>
+<script>
+// Start the "On this page" list level with the first section heading (Summary), not the page title.
+(function () {
+  function align() {
+    var side = document.getElementById("quarto-margin-sidebar");
+    var first = document.querySelector("#quarto-document-content h2");
+    if (!side || !first || getComputedStyle(side).display === "none") return;
+    var label = document.getElementById("toc-title") || side;
+    // Measure in normal flow (sticky off) so a scrolled page gives the same answer.
+    side.style.position = "relative";
+    side.style.marginTop = "0px";
+    var gap = first.getBoundingClientRect().top - label.getBoundingClientRect().top;
+    side.style.position = "";
+    side.style.marginTop = Math.max(0, gap) + "px";
+  }
+  window.addEventListener("load", align);
+  if (document.fonts) document.fonts.ready.then(align);
+  window.addEventListener("resize", align);
+})();
+</script>
 
 
 </section>
