@@ -47,7 +47,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-7c68a30ea258f1cbeb56603bc0a48370.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-0ddf71dc4917f554824bc789a12d90ce.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-11c34b16330db6c9d9bfda5621cab8a3.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -731,7 +731,7 @@ Table&nbsp;4: Accuracy of the automatic parser against the full check of the 201
     if (!side || !first || getComputedStyle(side).display === "none") return;
     var label = document.getElementById("toc-title") || side;
     // Measure in normal flow (sticky off) so a scrolled page gives the same answer.
-    side.style.position = "relative";
+    side.style.position = "static";  // static ignores the sticky "top" offset
     side.style.marginTop = "0px";
     var gap = first.getBoundingClientRect().top - label.getBoundingClientRect().top;
     side.style.position = "";
