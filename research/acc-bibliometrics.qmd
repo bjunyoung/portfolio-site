@@ -294,7 +294,7 @@ Data from Paul R. Goldin, *Ancient Chinese Civilization: Bibliography of Materia
     if (!side || !first || getComputedStyle(side).display === "none") return;
     var label = document.getElementById("toc-title") || side;
     // Measure in normal flow (sticky off) so a scrolled page gives the same answer.
-    side.style.position = "relative";
+    side.style.position = "static";  // static ignores the sticky "top" offset
     side.style.marginTop = "0px";
     var gap = first.getBoundingClientRect().top - label.getBoundingClientRect().top;
     side.style.position = "";
